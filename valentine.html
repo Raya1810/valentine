@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Един въпрос за теб 😌</title>
+
+<style>
+body{
+  background: linear-gradient(135deg,#ffe6f0,#fff0f5);
+  font-family: Arial, sans-serif;
+  text-align:center;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+}
+
+.container{
+  margin-top:80px;
+  position:relative;
+  z-index:1;
+}
+
+button{
+  padding:14px 28px;
+  font-size:20px;
+  margin:10px;
+  cursor:pointer;
+  border:none;
+  border-radius:12px;
+  transition:0.3s;
+}
+
+#yes{
+  background:#ff4d88;
+  color:white;
+}
+
+#yes:hover{
+  transform:scale(1.1);
+}
+
+#no{
+  background:#ddd;
+}
+
+.hidden{
+  display:none;
+}
+
+.hiddenVideo{
+  display:none;
+}
+
+#loveImage{
+  width:280px;
+  height:auto;
+  border-radius:16px;
+  margin-top:20px;
+  box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+#funnyGif{
+  width:180px;
+  display:block;
+  margin:15px auto;
+  border-radius:12px;
+}
+
+#ytWrapper{
+  margin-top:15px;
+}
+
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  pointer-events:none;
+  z-index:0;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Ще бъдеш ли моята Ками за моя Юли за Свети Валентин? ❤️</h1>
+
+<div class="buttons">
+  <button id="yes">Да</button>
+  <button id="no">Не</button>
+</div>
+
+<p id="noMessage"></p>
+
+<div id="result" class="hidden">
+
+  <img id="loveImage" src="https://i.imgur.com/kUPo2Ho.jpeg">
+
+  <h2>Е, знаех си, че няма да устоиш 😌❤️</h2>
+
+  <img id="funnyGif"
+  src="https://media.giphy.com/media/Gf3AUz3eBNbTW/giphy.gif">
+
+  <div id="ytWrapper" class="hiddenVideo">
+    <iframe 
+      id="ytMusic"
+      width="300"
+      height="170"
+      src=""
+      frameborder="0"
+      allow="autoplay"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+</div>
+
+<canvas id="confetti"></canvas>
+
+</div>
+
+<script>
+window.onload = function(){
+
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const noMessage = document.getElementById("noMessage");
+const result = document.getElementById("result");
+const yt = document.getElementById("ytMusic");
+const wrapper = document.getElementById("ytWrapper");
+
+const messages = [
+"Сигурна ли си? 😏",
+"Помисли пак...",
+"Май това е грешният бутон 😌",
+"Айде стига...",
+"Последен шанс 😜",
+"Опитай пак",
+"Хмм... не работи този бутон 🤔"
+];
+
+let index = 0;
+
+function moveButton(){
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 100);
+  noBtn.style.position = "absolute";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("click", function(){
+  noMessage.textContent = messages[index];
+  index = (index + 1) % messages.length;
+  moveButton();
+});
+
+yesBtn.addEventListener("click", function(){
+
+  result.classList.remove("hidden");
+  wrapper.style.display = "block";
+
+  yt.src = "https://www.youtube.com/embed/04854XqcfCY?start=60&autoplay=1";
+
+  startConfetti();
+
+});
+
+
+// CONFETTI
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let pieces = [];
+
+for(let i=0;i<120;i++){
+  pieces.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    size:Math.random()*8+2,
+    speed:Math.random()*3+2
+  });
+}
+
+function updateConfetti(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  pieces.forEach(p=>{
+    ctx.fillStyle = "hsl(" + Math.random()*360 + ",100%,50%)";
+    ctx.fillRect(p.x,p.y,p.size,p.size);
+    p.y += p.speed;
+
+    if(p.y > canvas.height){
+      p.y = 0;
+    }
+  });
+
+  requestAnimationFrame(updateConfetti);
+}
+
+function startConfetti(){
+  updateConfetti();
+}
+
+};
+</script>
+
+</body>
+</html>
